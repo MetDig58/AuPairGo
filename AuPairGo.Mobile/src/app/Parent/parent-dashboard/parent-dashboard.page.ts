@@ -13,9 +13,10 @@ import {
   IonContent,
   IonCardContent,
   IonCard,
+  IonCardHeader,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { gridOutline, mapOutline, notificationsOutline } from 'ionicons/icons';
+import { alertCircle, gridOutline, mapOutline, notificationsOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-parent-dashboard',
@@ -35,10 +36,11 @@ import { gridOutline, mapOutline, notificationsOutline } from 'ionicons/icons';
     FormsModule,
     IonMenuButton,
     IonContent,
+    IonCardHeader,
   ],
 })
 export class ParentDashboardPage {
   constructor() {
-    addIcons({ notificationsOutline, mapOutline, gridOutline });
+    addIcons({ notificationsOutline, mapOutline, gridOutline, alertCircle });
   }
 }
