@@ -1,0 +1,101 @@
+<ion-header class="header-toolbar">
+  <ion-toolbar>
+    <ion-buttons class="header-button" slot="start">
+      <ion-menu-button auto-hide="false" color="secondary"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="header-title">My Timetable</ion-title>
+    <ion-buttons class="header-button" slot="end">
+      <ion-button fill="clear">
+        <ion-icon slot="icon-only" name="notifications-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-wrapper">
+    <div class="date-selector">
+      <span>Mon 29</span>
+      <span class="date-divider">|</span>
+      <span>Tue 30</span>
+      <span class="date-divider">|</span>
+      <span>Wed 31</span>
+      <span class="date-divider">|</span>
+      <span>Thu 01</span>
+    </div>
+
+    <ion-card class="event-card">
+      <ion-card-content>
+        <div class="event-row">
+          <ion-icon name="time-outline" class="event-icon"></ion-icon>
+          <span class="event-text">14:15 - Afternoon Pickup</span>
+        </div>
+        <div class="event-row">
+          <ion-icon name="body-outline" class="event-icon"></ion-icon>
+          <span class="event-text">Kid: Liam</span>
+        </div>
+        <div class="event-row">
+          <ion-icon name="pin" class="event-icon icon-red"></ion-icon>
+          <span class="event-text">St Johns Prep &rarr; Home</span>
+        </div>
+
+        <div class="event-row">
+          <ion-icon name="car-outline" class="event-icon"></ion-icon>
+          <span class="event-text">Au Pair: Tyrone</span>
+
+          <div class="edit-button">
+            <ion-icon name="pencil"></ion-icon>
+            <span>Edit</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="event-card">
+      <ion-card-content>
+        <div class="event-row">
+          <ion-icon name="time-outline" class="event-icon"></ion-icon>
+          <span class="event-text">16:00 - Swim Practice Drop off</span>
+        </div>
+        <div class="event-row">
+          <ion-icon name="body-outline" class="event-icon"></ion-icon>
+          <span class="event-text">Kid: Liam</span>
+        </div>
+        <div class="event-row">
+          <ion-icon name="pin" class="event-icon icon-red"></ion-icon>
+          <span class="event-text">From: Home &rarr; To: Community Pool</span>
+        </div>
+
+        <div class="event-row">
+          <ion-icon name="car-outline" class="event-icon"></ion-icon>
+          <span class="event-text">Au Pair: Tyrone</span>
+
+          <div class="edit-button">
+            <ion-icon name="pencil"></ion-icon>
+            <span>Edit</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="custom-fab">
+    <ion-fab-button color="dark">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-footer class="custom-footer">
+  <div class="footer-container">
+    <div class="footer-tab">
+      <ion-icon name="map-outline"></ion-icon>
+      <span>Tracking</span>
+    </div>
+    <div class="divider"></div>
+    <div class="footer-tab">
+      <ion-icon name="grid-outline"></ion-icon>
+      <span>Timetable</span>
+    </div>
+  </div>
+</ion-footer>

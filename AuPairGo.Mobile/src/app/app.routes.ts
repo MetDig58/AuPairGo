@@ -31,4 +31,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./Au_Pair/au-pair-dashboard/au-pair-dashboard.page').then((m) => m.AuPairDashboardPage),
   },
+  {
+    path: 'timetable',
+    loadComponent: () => import('./Parent/timetable/timetable.page').then((m) => m.TimetablePage),
+  },
 ];
