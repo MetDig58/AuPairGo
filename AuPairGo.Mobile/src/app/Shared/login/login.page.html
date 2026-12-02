@@ -12,9 +12,14 @@
       <ion-card-content class="card-content-layout">
         <h2 class="login-title">Login</h2>
 
-        <ion-input type="email" placeholder="Enter your email"></ion-input>
+        <ion-input type="email" name="email" [(ngModel)]="email" placeholder="Enter your email"></ion-input>
 
-        <ion-input [type]="showPassword ? 'text' : 'password'" placeholder="Enter your password">
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+        >
           <ion-icon
             slot="end"
             [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
@@ -31,9 +36,19 @@
           </span>
         </div>
 
-        <ion-button expand="block" shape="round" color="tertiary" class="action-btn ion-margin-top">
+        <ion-button
+          expand="block"
+          shape="round"
+          color="tertiary"
+          class="action-btn ion-margin-top"
+          (click)="login()"
+          [disabled]="isLoading"
+        >
           Log In
         </ion-button>
+        @if (message) {
+        <p>{{ message }}</p>
+        }
 
         <span tabindex="0" role="button" class="sign-up-link-text" routerLink="/register">
           Don't Have An Account? Sign Up

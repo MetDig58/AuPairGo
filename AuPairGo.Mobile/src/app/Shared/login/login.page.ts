@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import type { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
@@ -18,6 +19,8 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { eyeOutline, eyeOffOutline } from 'ionicons/icons';
+
+import { AuthService } from '../auth/authService';
 
 @Component({
   selector: 'app-login',
@@ -44,6 +47,12 @@ import { eyeOutline, eyeOffOutline } from 'ionicons/icons';
 })
 export class LoginPage {
   showPassword: boolean = false;
+  email = '';
+  password = '';
+  message = '';
+  isLoading = false;
+
+  private readonly authService = inject(AuthService);
 
   constructor() {
     addIcons({ eyeOutline, eyeOffOutline });
@@ -51,5 +60,22 @@ export class LoginPage {
 
   togglePassword(): void {
     this.showPassword = !this.showPassword;
+  }
+
+  login(): void {
+    this.message = '';
+    this.isLoading = true;
+
+    this.authService.login(this.email, this.password).subscribe({
+      next: () => {
+        this.isLoading = false;
+        this.message = 'Login successful';
+      },
+      error: (error: HttpErrorResponse) => {
+        this.isLoading = false;
+        this.message =
+          error.status === 401 ? 'Invalid email or password.' : 'Login request failed. Check the API connection.';
+      },
+    });
   }
 }
