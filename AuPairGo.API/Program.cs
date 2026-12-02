@@ -92,6 +92,14 @@ builder.Services.AddOpenApi(options =>
     });
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("MobileApp", policy =>
+    policy.WithOrigins("http://localhost:8100")
+    .AllowAnyHeader()
+    .AllowAnyMethod());
+});
+
 var app = builder.Build();
 
 // 4. Configure the HTTP request pipeline (Available in both Dev and Prod)
@@ -100,6 +108,7 @@ app.MapScalarApiReference();
 
 app.UseHttpsRedirection();
 
+app.UseCors("MobileApp");
 app.UseAuthentication();
 app.UseAuthorization();
 
